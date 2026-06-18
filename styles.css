@@ -168,7 +168,7 @@ body.menu-open { overflow: hidden; }
   background:
     radial-gradient(ellipse 110% 80% at 90% 10%, rgba(139, 26, 26, 0.38), transparent 62%),
     radial-gradient(ellipse 95% 80% at 5% 100%, rgba(92, 15, 15, 0.28), transparent 65%),
-    url("images/hero-desktop.jpg") center / cover no-repeat,
+    url("images/hero-desktop.webp") center / cover no-repeat,
     linear-gradient(180deg, var(--color-bg) 0%, #DDD5CC 100%);
 }
 
@@ -237,7 +237,7 @@ body.menu-open { overflow: hidden; }
      so there's no flash of the desktop image while the video loads/starts. */
   .hero {
     background:
-      url("images/hero-mobile-poster.jpg") center / cover no-repeat,
+      url("images/hero-mobile-poster.webp") center / cover no-repeat,
       #050505;
   }
 }
@@ -1584,7 +1584,7 @@ body.menu-open { overflow: hidden; }
   background:
     radial-gradient(ellipse 110% 80% at 90% 10%, rgba(139, 26, 26, 0.38), transparent 62%),
     radial-gradient(ellipse 95% 80% at 5% 100%, rgba(92, 15, 15, 0.28), transparent 65%),
-    url("images/hero-desktop.jpg") center / cover no-repeat,
+    url("images/hero-desktop.webp") center / cover no-repeat,
     linear-gradient(180deg, var(--color-bg) 0%, #DDD5CC 100%);
 }
 .page-hero::before {
@@ -1611,7 +1611,7 @@ body.menu-open { overflow: hidden; }
   /* Mobile poster as base so the desktop image never flashes before the video. */
   .page-hero {
     background:
-      url("images/hero-mobile-poster.jpg") center / cover no-repeat,
+      url("images/hero-mobile-poster.webp") center / cover no-repeat,
       #050505;
   }
 }
