@@ -233,6 +233,13 @@ body.menu-open { overflow: hidden; }
   .hero__social { bottom: 28px; }
   .hero__social-btn { width: 30px; height: 30px; }
   .hero__video { display: block; }
+  /* On phones the video covers the hero; use the mobile poster as the base
+     so there's no flash of the desktop image while the video loads/starts. */
+  .hero {
+    background:
+      url("images/hero-mobile-poster.jpg") center / cover no-repeat,
+      #050505;
+  }
 }
 
 /* =========================================================
@@ -1601,6 +1608,12 @@ body.menu-open { overflow: hidden; }
 }
 @media (max-width: 600px) {
   .page-hero__video { display: block; }
+  /* Mobile poster as base so the desktop image never flashes before the video. */
+  .page-hero {
+    background:
+      url("images/hero-mobile-poster.jpg") center / cover no-repeat,
+      #050505;
+  }
 }
 
 .page-hero__inner {
