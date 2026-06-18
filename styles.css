@@ -903,23 +903,10 @@ body.menu-open { overflow: hidden; }
    Pricelist (services + cuts pricing — editorial 3-col)
    ========================================================= */
 .pricelist {
-  position: relative;
-  overflow: hidden;
   background: var(--color-bg);
   padding: clamp(56px, 7vw, 112px) var(--pad-x) clamp(32px, 4vw, 56px);
 }
-.pricelist__inner { position: relative; z-index: 1; max-width: var(--container); margin: 0 auto; }
-
-/* Mobile-only background video (same clip as the hero) */
-.pricelist__bg-video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: 0;
-  display: none;
-}
+.pricelist__inner { max-width: var(--container); margin: 0 auto; }
 
 .pricelist__title {
   font-family: var(--font-sans);
@@ -1063,25 +1050,6 @@ body.menu-open { overflow: hidden; }
 @media (max-width: 900px) {
   .pricelist__grid { grid-template-columns: 1fr; gap: 32px; }
   .pricelist__photo { order: 1; aspect-ratio: 3 / 4; max-height: 60svh; }
-}
-
-/* On phones the services section sits over the hero video, so flip the
-   surface to dark with a scrim and switch the text to light for legibility. */
-@media (max-width: 600px) {
-  .pricelist { background: #050505; color: #fff; }
-  .pricelist__bg-video { display: block; }
-  .pricelist::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    background: linear-gradient(180deg, rgba(5, 5, 5, 0.58), rgba(5, 5, 5, 0.72));
-    pointer-events: none;
-  }
-  .pricelist__title { color: rgba(255, 255, 255, 0.82); }
-  .pricelist__group-title { color: #fff; }
-  .pricelist__item { color: rgba(255, 255, 255, 0.92); }
-  .pricelist__item:hover { color: var(--color-wine); }
 }
 
 /* =========================================================
@@ -1615,10 +1583,26 @@ body.menu-open { overflow: hidden; }
 .page-hero::before {
   content: "";
   position: absolute; inset: 0;
+  z-index: 1;
   background-image:
     radial-gradient(ellipse at 50% 30%, transparent 55%, rgba(0,0,0,0.08) 100%);
   pointer-events: none;
 }
+
+/* Mobile-only background video (same clip as the home hero) */
+.page-hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+  z-index: 0;
+}
+@media (max-width: 600px) {
+  .page-hero__video { display: block; }
+}
+
 .page-hero__inner {
   position: relative;
   z-index: 1;
