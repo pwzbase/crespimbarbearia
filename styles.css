@@ -192,6 +192,18 @@ body.menu-open { overflow: hidden; }
     radial-gradient(ellipse at 50% 30%, transparent 55%, rgba(0,0,0,0.08) 100%);
   pointer-events: none;
 }
+
+/* Soft fade at the bottom — dissolves the hero (video/image) into the
+   next section's background for a smooth separation. Home page only. */
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  z-index: 1;
+  height: clamp(90px, 16vh, 180px);
+  background: linear-gradient(to bottom, rgba(232, 230, 225, 0) 0%, var(--color-bg) 100%);
+  pointer-events: none;
+}
 /* Subtle social stack — bottom-right of the hero */
 .hero__social {
   position: absolute;
