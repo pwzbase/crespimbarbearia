@@ -3,8 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#E8E6E1">
+  <meta name="theme-color" content="#050505">
   <meta name="color-scheme" content="light">
+
+  <!-- Critical CSS — applied before styles.css to avoid a flash of the
+       unstyled menu / single-column layout on reload (Safari). -->
+  <style>
+    html { background: #050505; }
+    body { background: #E8E6E1; }
+    .menu-overlay { visibility: hidden; opacity: 0; }
+  </style>
 
   <title>Crespim Barbearia — Barbearia Premium em Caxias do Sul</title>
   <meta name="description" content="Crespim Barbearia: experiência de luxo em corte masculino, barba e cuidados. Tradição, técnica e atendimento sob medida para o homem moderno.">
@@ -296,6 +304,11 @@
     -->
 
     <section class="pricelist" id="servicos" aria-labelledby="pricelist-title">
+      <video class="pricelist__bg-video" autoplay muted loop playsinline preload="metadata"
+             poster="images/hero-mobile-poster.jpg" aria-hidden="true">
+        <source src="images/hero-mobile.webm" type="video/webm">
+        <source src="images/hero-mobile.mp4" type="video/mp4">
+      </video>
       <div class="pricelist__inner">
         <h2 class="pricelist__title" id="pricelist-title" data-reveal>Serviços</h2>
 

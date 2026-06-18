@@ -81,13 +81,6 @@ body.menu-open { overflow: hidden; }
   position: fixed; top: 0; left: 0; right: 0;
   z-index: 80;
   padding: 14px var(--pad-x) 0;
-  animation: header-drop 1400ms var(--ease-out-expo) both;
-}
-
-@keyframes header-drop {
-  0%   { transform: translateY(-100%); opacity: 0; }
-  60%  { opacity: 1; }
-  100% { transform: translateY(0);     opacity: 1; }
 }
 
 .navbar__glass {
@@ -105,12 +98,6 @@ body.menu-open { overflow: hidden; }
   border-radius: 13px;
   margin: 0 auto;
   max-width: 100%;
-  animation: navbar-expand 0.4s cubic-bezier(0.65, 0, 0.35, 1) 0.55s both;
-}
-
-@keyframes navbar-expand {
-  from { clip-path: inset(0 50% 0 50% round 13px); opacity: 0; }
-  to   { clip-path: inset(0 0 0 0 round 13px);     opacity: 1; }
 }
 
 .menu-toggle {
@@ -560,6 +547,17 @@ body.menu-open { overflow: hidden; }
   }
 }
 
+/* Trim the generous full-viewport spacing on phones so the first section
+   reads tight and harmonious instead of leaving large empty gaps. */
+@media (max-width: 600px) {
+  .about {
+    min-height: auto;
+    padding: clamp(48px, 13vw, 72px) var(--pad-x);
+  }
+  .about__title { margin-bottom: clamp(22px, 7vw, 36px); }
+  .about__stats { margin-top: clamp(36px, 10vw, 56px); }
+}
+
 @media (max-width: 480px) {
   .about__statement { max-width: 28ch; }
 }
@@ -902,10 +900,23 @@ body.menu-open { overflow: hidden; }
    Pricelist (services + cuts pricing — editorial 3-col)
    ========================================================= */
 .pricelist {
+  position: relative;
+  overflow: hidden;
   background: var(--color-bg);
   padding: clamp(56px, 7vw, 112px) var(--pad-x) clamp(32px, 4vw, 56px);
 }
-.pricelist__inner { max-width: var(--container); margin: 0 auto; }
+.pricelist__inner { position: relative; z-index: 1; max-width: var(--container); margin: 0 auto; }
+
+/* Mobile-only background video (same clip as the hero) */
+.pricelist__bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  display: none;
+}
 
 .pricelist__title {
   font-family: var(--font-sans);
@@ -1049,6 +1060,25 @@ body.menu-open { overflow: hidden; }
 @media (max-width: 900px) {
   .pricelist__grid { grid-template-columns: 1fr; gap: 32px; }
   .pricelist__photo { order: 1; aspect-ratio: 3 / 4; max-height: 60svh; }
+}
+
+/* On phones the services section sits over the hero video, so flip the
+   surface to dark with a scrim and switch the text to light for legibility. */
+@media (max-width: 600px) {
+  .pricelist { background: #050505; color: #fff; }
+  .pricelist__bg-video { display: block; }
+  .pricelist::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: linear-gradient(180deg, rgba(5, 5, 5, 0.58), rgba(5, 5, 5, 0.72));
+    pointer-events: none;
+  }
+  .pricelist__title { color: rgba(255, 255, 255, 0.82); }
+  .pricelist__group-title { color: #fff; }
+  .pricelist__item { color: rgba(255, 255, 255, 0.92); }
+  .pricelist__item:hover { color: var(--color-wine); }
 }
 
 /* =========================================================
