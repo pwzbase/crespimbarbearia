@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://crespimbarbearia.com.br/sitemap.xml
