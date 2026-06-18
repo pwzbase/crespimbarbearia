@@ -38,7 +38,10 @@ body {
   font-family: var(--font-sans);
   font-weight: 400;
   color: var(--color-ink);
-  background: var(--color-bg);
+  /* Dark base so the iOS top safe-area / overscroll reads black behind the
+     hero (and footer) instead of showing the light concrete. Each section
+     paints its own background over this. */
+  background: #050505;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -552,10 +555,10 @@ body.menu-open { overflow: hidden; }
 @media (max-width: 600px) {
   .about {
     min-height: auto;
-    padding: clamp(48px, 13vw, 72px) var(--pad-x);
+    padding: clamp(76px, 19vw, 112px) var(--pad-x);
   }
-  .about__title { margin-bottom: clamp(22px, 7vw, 36px); }
-  .about__stats { margin-top: clamp(36px, 10vw, 56px); }
+  .about__title { margin-bottom: clamp(24px, 7vw, 38px); }
+  .about__stats { margin-top: clamp(40px, 11vw, 60px); }
 }
 
 @media (max-width: 480px) {
