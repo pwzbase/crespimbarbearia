@@ -222,6 +222,22 @@ body.menu-open { overflow: hidden; }
     transform 320ms var(--ease-out-expo);
 }
 .hero__social-btn svg { display: block; }
+
+/* Mobile-only wordmark — bottom-left of the hero, aligned with the
+   social stack on the right. Same serif treatment as the footer brand. */
+.hero__wordmark {
+  position: absolute;
+  left: var(--pad-x);
+  bottom: 46px;
+  z-index: 2;
+  display: none;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 32px;
+  line-height: 0.92;
+  letter-spacing: -0.005em;
+  color: #fff;
+}
 .hero__social-btn:hover {
   background: rgba(255, 255, 255, 0.18);
   color: var(--color-wine);
@@ -232,6 +248,7 @@ body.menu-open { overflow: hidden; }
 @media (max-width: 600px) {
   .hero__social { bottom: 28px; }
   .hero__social-btn { width: 30px; height: 30px; }
+  .hero__wordmark { display: block; bottom: 28px; }
   .hero__video { display: block; }
   /* On phones the video covers the hero; use the mobile poster as the base
      so there's no flash of the desktop image while the video loads/starts. */
@@ -1694,7 +1711,9 @@ body.menu-open { overflow: hidden; }
   color: var(--color-ink);
   transition: color 180ms linear;
 }
-.svc-item__head:hover { color: var(--color-wine); }
+@media (hover: hover) {
+  .svc-item__head:hover { color: var(--color-wine); }
+}
 .svc-item__name { grid-area: name; font-weight: 500; }
 .svc-item__price { grid-area: price; font-weight: 600; white-space: nowrap; }
 
@@ -1710,7 +1729,9 @@ body.menu-open { overflow: hidden; }
   opacity: 0.78;
   transition: opacity 180ms linear;
 }
-.svc-item__head:hover .svc-item__more { opacity: 1; }
+@media (hover: hover) {
+  .svc-item__head:hover .svc-item__more { opacity: 1; }
+}
 
 /* + / − glyph drawn with pseudo-elements so it animates cleanly */
 .svc-item__chev {
