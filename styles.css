@@ -233,7 +233,7 @@ body.menu-open { overflow: hidden; }
   display: none;
   font-family: var(--font-serif);
   font-weight: 500;
-  font-size: 32px;
+  font-size: clamp(56px, 17vw, 76px);
   line-height: 0.92;
   letter-spacing: -0.005em;
   color: #fff;
