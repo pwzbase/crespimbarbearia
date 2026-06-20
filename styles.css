@@ -144,8 +144,10 @@ body.menu-open { overflow: hidden; }
   transform: scaleX(0); transform-origin: right center;
   transition: transform 400ms var(--ease-out-expo);
 }
-.cta:hover { color: var(--color-wine); }
-.cta:hover::after { transform: scaleX(1); transform-origin: left center; background: var(--color-wine); }
+@media (hover: hover) {
+  .cta:hover { color: var(--color-wine); }
+  .cta:hover::after { transform: scaleX(1); transform-origin: left center; background: var(--color-wine); }
+}
 
 .hero {
   position: relative;
@@ -357,7 +359,9 @@ body.menu-open { overflow: hidden; }
   border-radius: 999px;
   transition: background 250ms, color 250ms;
 }
-.menu-overlay__contact:hover { background: var(--color-wine); color: #fff; }
+@media (hover: hover) {
+  .menu-overlay__contact:hover { background: var(--color-wine); color: #fff; }
+}
 
 .menu-overlay__right { display: flex; flex-direction: column; gap: 24px; }
 
@@ -846,7 +850,9 @@ body.menu-open { overflow: hidden; }
   gap: 12px;
   transition: background 280ms var(--ease-out-expo), color 280ms var(--ease-out-expo);
 }
-.pricelist__cta:hover { background: var(--color-wine); color: #fff; }
+@media (hover: hover) {
+  .pricelist__cta:hover { background: var(--color-wine); color: #fff; }
+}
 
 @media (max-width: 900px) {
   .pricelist__grid { grid-template-columns: 1fr; gap: 32px; }
@@ -1031,10 +1037,12 @@ body.menu-open { overflow: hidden; }
     border-color 320ms var(--ease-out-expo),
     transform 320ms var(--ease-out-expo);
 }
-.plan-card__cta:hover {
-  background: var(--color-wine);
-  color: #fff;
-  transform: translateY(-1px);
+@media (hover: hover) {
+  .plan-card__cta:hover {
+    background: var(--color-wine);
+    color: #fff;
+    transform: translateY(-1px);
+  }
 }
 
 .plan-card {
@@ -1192,7 +1200,9 @@ body.menu-open { overflow: hidden; }
   padding-bottom: 1px;
   transition: color 250ms var(--ease-out-expo), border-color 250ms var(--ease-out-expo);
 }
-.location__link:hover { color: var(--color-wine); border-bottom-color: var(--color-wine); }
+@media (hover: hover) {
+  .location__link:hover { color: var(--color-wine); border-bottom-color: var(--color-wine); }
+}
 
 .location__cta {
   align-self: flex-start;
@@ -1212,7 +1222,9 @@ body.menu-open { overflow: hidden; }
   gap: 12px;
   transition: background 280ms var(--ease-out-expo), color 280ms var(--ease-out-expo);
 }
-.location__cta:hover { background: var(--color-wine); color: #fff; }
+@media (hover: hover) {
+  .location__cta:hover { background: var(--color-wine); color: #fff; }
+}
 
 .location__map {
   position: relative;
