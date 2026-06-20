@@ -8,10 +8,82 @@
   const footerYear = document.getElementById('footerYear');
   if (footerYear) footerYear.textContent = new Date().getFullYear();
 
+  /* ---------- Hero video autoplay fallback ---------- */
+  // Muted + playsinline videos normally autoplay, but iOS Safari in Low Power
+  // Mode (and some data-saver browsers) block it and show a play button.
+  // We can't override that policy, but we can resume on the first user gesture
+  // so any tap/scroll/click anywhere starts the video — no need to aim at it.
+  const heroVideo = document.querySelector('.hero__video');
+  if (heroVideo) {
+    const tryPlay = () => {
+      heroVideo.muted = true; // some browsers require the property, not just the attribute
+      const p = heroVideo.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    };
+
+    const resumeOnGesture = () => {
+      tryPlay();
+      // If it's actually playing now, stop listening.
+      if (!heroVideo.paused) removeGestureListeners();
+    };
+    const gestureEvents = ['pointerdown', 'touchstart', 'scroll', 'keydown'];
+    const removeGestureListeners = () => {
+      gestureEvents.forEach((ev) =>
+        window.removeEventListener(ev, resumeOnGesture));
+    };
+
+    tryPlay();
+    gestureEvents.forEach((ev) =>
+      window.addEventListener(ev, resumeOnGesture, { passive: true }));
+    // Stop trying once it begins playing on its own.
+    heroVideo.addEventListener('playing', removeGestureListeners, { once: true });
+  }
+
   /* ---------- Reveal on scroll ---------- */
+  // Two opt-in behaviours on top of the default per-element reveal:
+  //  • [data-reveal-group]  → every [data-reveal] inside reveals together,
+  //    as soon as the group starts entering (no card-by-card lag). Used for
+  //    the subscription cards.
+  //  • [data-reveal-eager]  → reveals the moment its top edge enters, instead
+  //    of waiting for 15% of a tall block to show. Used for the location card.
   const revealEls = document.querySelectorAll('[data-reveal]');
   if (revealEls.length) {
     if ('IntersectionObserver' in window) {
+      const handledElsewhere = new Set();
+
+      // Groups: reveal the whole group at once when it begins to enter.
+      const groups = document.querySelectorAll('[data-reveal-group]');
+      if (groups.length) {
+        const revealGroup = (group) => {
+          if (group.matches('[data-reveal]')) group.classList.add('is-visible');
+          group.querySelectorAll('[data-reveal]')
+            .forEach((el) => el.classList.add('is-visible'));
+        };
+        const groupIO = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            revealGroup(entry.target);
+            groupIO.unobserve(entry.target);
+          });
+        }, { rootMargin: '0px 0px -10% 0px', threshold: 0 });
+        groups.forEach((group) => {
+          if (group.matches('[data-reveal]')) handledElsewhere.add(group);
+          group.querySelectorAll('[data-reveal]')
+            .forEach((el) => handledElsewhere.add(el));
+          groupIO.observe(group);
+        });
+      }
+
+      // Eager singles: trigger as soon as any part enters (threshold 0).
+      const eagerIO = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          eagerIO.unobserve(entry.target);
+        });
+      }, { rootMargin: '0px 0px -10% 0px', threshold: 0 });
+
+      // Default: reveal once ~15% of the element is in view.
       const io = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
@@ -20,7 +92,12 @@
           }
         });
       }, { rootMargin: '0px 0px -10% 0px', threshold: 0.15 });
-      revealEls.forEach((el) => io.observe(el));
+
+      revealEls.forEach((el) => {
+        if (handledElsewhere.has(el)) return;       // a group owns it
+        if (el.hasAttribute('data-reveal-eager')) { eagerIO.observe(el); return; }
+        io.observe(el);
+      });
     } else {
       revealEls.forEach((el) => el.classList.add('is-visible'));
     }

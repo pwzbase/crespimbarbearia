@@ -757,6 +757,9 @@ body.menu-open { overflow: hidden; }
   .team-card__role { font-size: 9px; letter-spacing: 0.18em; }
 }
 @media (max-width: 600px) {
+  /* One card per swipe: mandatory snap so a flick always lands on the next
+     card instead of resting between two. */
+  .team__track { scroll-snap-type: x mandatory; }
   .team-card { flex: 0 0 78vw; padding: 8px 8px 14px; }
   .team-card__name { font-size: 18px; }
   .team-card__role { font-size: 10.5px; letter-spacing: 0.22em; }
