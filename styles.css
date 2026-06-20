@@ -668,9 +668,13 @@ body.menu-open { overflow: hidden; }
   box-shadow: 0 1px 0 rgba(14,14,14,0.04), 0 12px 24px -16px rgba(14,14,14,0.18);
   transition: transform 220ms ease-out, box-shadow 220ms ease-out;
 }
-.team-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 1px 0 rgba(14,14,14,0.06), 0 22px 36px -20px rgba(92,15,15,0.28);
+/* Lift only on devices with a real pointer — avoids the effect sticking
+   after a tap on touchscreens. */
+@media (hover: hover) {
+  .team-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 1px 0 rgba(14,14,14,0.06), 0 22px 36px -20px rgba(92,15,15,0.28);
+  }
 }
 
 .team-card__media {
@@ -690,7 +694,9 @@ body.menu-open { overflow: hidden; }
   display: block;
   transition: transform 500ms ease-out;
 }
-.team-card:hover .team-card__media img { transform: scale(1.03); }
+@media (hover: hover) {
+  .team-card:hover .team-card__media img { transform: scale(1.03); }
+}
 
 .team-card__body {
   padding: 6px 8px 0;
@@ -1264,20 +1270,23 @@ body.menu-open { overflow: hidden; }
   transition: transform 200ms ease-out, box-shadow 220ms ease-out;
   will-change: transform;
 }
-.plan-card:not(.plan-card--featured):hover {
-  transform: translateY(-4px);
-  box-shadow:
-    0 1px 0 rgba(14,14,14,0.06),
-    0 24px 40px -22px rgba(92,15,15,0.32);
-}
 .plan-card--featured .plan-card__inner {
   transition: transform 200ms ease-out, box-shadow 220ms ease-out;
 }
-.plan-card--featured:hover .plan-card__inner {
-  transform: translateY(-4px);
-  box-shadow:
-    0 1px 0 rgba(255,255,255,0.55) inset,
-    0 28px 50px -22px rgba(92, 15, 15, 0.5);
+/* Lift only with a real pointer (no sticky effect after a tap). */
+@media (hover: hover) {
+  .plan-card:not(.plan-card--featured):hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 1px 0 rgba(14,14,14,0.06),
+      0 24px 40px -22px rgba(92,15,15,0.32);
+  }
+  .plan-card--featured:hover .plan-card__inner {
+    transform: translateY(-4px);
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.55) inset,
+      0 28px 50px -22px rgba(92, 15, 15, 0.5);
+  }
 }
 
 /* Stagger entry via keyframes with backwards fill — animation releases after
