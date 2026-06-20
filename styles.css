@@ -1593,7 +1593,7 @@ body.menu-open { overflow: hidden; }
   display: flex;
   align-items: flex-end;
   min-height: 100svh;
-  padding: calc(var(--header-h) + clamp(40px, 8vh, 96px)) var(--pad-x) clamp(48px, 8vh, 96px);
+  padding: calc(var(--header-h) + clamp(40px, 8vh, 96px)) var(--pad-x) var(--pad-x);
   background:
     radial-gradient(ellipse 110% 80% at 90% 10%, rgba(139, 26, 26, 0.38), transparent 62%),
     radial-gradient(ellipse 95% 80% at 5% 100%, rgba(92, 15, 15, 0.28), transparent 65%),
@@ -1799,6 +1799,13 @@ body.menu-open { overflow: hidden; }
 
 @media (max-width: 760px) {
   .svc-grid { grid-template-columns: 1fr; gap: 40px; }
+  /* On mobile show every group immediately — easier to scan than waiting for
+     each one to fade in on scroll. Desktop keeps the reveal-on-scroll. */
+  .svc-group[data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 /* Reduced motion */
