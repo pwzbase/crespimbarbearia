@@ -1,9 +1,5 @@
-/* =========================================================
-   Crespim Barbearia — Hero + Menu
-   ========================================================= */
-
 :root {
-  --color-bg: #E8E6E1;          /* concreto claro */
+  --color-bg: #E8E6E1;
   --color-bg-2: #DEDCD6;
   --color-ink: #0E0E0E;
   --color-ink-soft: #2A2A2A;
@@ -24,7 +20,6 @@
   --container: 1440px;
 }
 
-/* Reset */
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
 html, body { height: 100%; }
@@ -38,9 +33,7 @@ body {
   font-family: var(--font-sans);
   font-weight: 400;
   color: var(--color-ink);
-  /* Dark base so the iOS top safe-area / overscroll reads black behind the
-     hero (and footer) instead of showing the light concrete. Each section
-     paints its own background over this. */
+
   background: #050505;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -50,7 +43,6 @@ body {
 
 body.menu-open { overflow: hidden; }
 
-/* A11y */
 .visually-hidden {
   position: absolute !important;
   width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -68,7 +60,6 @@ body.menu-open { overflow: hidden; }
   border-radius: 2px;
 }
 
-/* Diagonal stripes texture for bg */
 .bg-stripes {
   background-image: repeating-linear-gradient(
     135deg,
@@ -77,9 +68,6 @@ body.menu-open { overflow: hidden; }
   );
 }
 
-/* =========================================================
-   Header
-   ========================================================= */
 .site-header {
   position: fixed; top: 0; left: 0; right: 0;
   z-index: 80;
@@ -159,9 +147,6 @@ body.menu-open { overflow: hidden; }
 .cta:hover { color: var(--color-wine); }
 .cta:hover::after { transform: scaleX(1); transform-origin: left center; background: var(--color-wine); }
 
-/* =========================================================
-   Hero
-   ========================================================= */
 .hero {
   position: relative;
   min-height: 100svh;
@@ -172,7 +157,6 @@ body.menu-open { overflow: hidden; }
     linear-gradient(180deg, var(--color-bg) 0%, #DDD5CC 100%);
 }
 
-/* Mobile-only hero background video */
 .hero__video {
   position: absolute;
   inset: 0;
@@ -183,7 +167,6 @@ body.menu-open { overflow: hidden; }
   z-index: 0;
 }
 
-/* subtle vignette */
 .hero::before {
   content: "";
   position: absolute; inset: 0;
@@ -192,7 +175,7 @@ body.menu-open { overflow: hidden; }
     radial-gradient(ellipse at 50% 30%, transparent 55%, rgba(0,0,0,0.08) 100%);
   pointer-events: none;
 }
-/* Subtle social stack — bottom-right of the hero */
+
 .hero__social {
   position: absolute;
   right: var(--pad-x);
@@ -234,8 +217,7 @@ body.menu-open { overflow: hidden; }
   .hero__social { bottom: 28px; }
   .hero__social-btn { width: 30px; height: 30px; }
   .hero__video { display: block; }
-  /* On phones the video covers the hero; use the mobile poster as the base
-     so there's no flash of the desktop image while the video loads/starts. */
+
   .hero {
     background:
       url("images/hero-mobile-poster.webp") center / cover no-repeat,
@@ -243,9 +225,6 @@ body.menu-open { overflow: hidden; }
   }
 }
 
-/* =========================================================
-   Menu Overlay
-   ========================================================= */
 .menu-overlay {
   position: fixed; inset: 0; z-index: 200;
   background: var(--color-overlay);
@@ -265,7 +244,6 @@ body.menu-open { overflow: hidden; }
     visibility 0s;
 }
 
-/* Subtle entrance for inner content */
 .menu-overlay__left > *,
 .menu-overlay__right > *,
 .services__item {
@@ -282,7 +260,6 @@ body.menu-open { overflow: hidden; }
   transform: translateY(0);
 }
 
-/* small stagger — left column */
 .menu-overlay.is-open .menu-overlay__left > *:nth-child(1) { transition-delay: 120ms; }
 .menu-overlay.is-open .menu-overlay__left > *:nth-child(2) { transition-delay: 150ms; }
 .menu-overlay.is-open .menu-overlay__left > *:nth-child(3) { transition-delay: 180ms; }
@@ -290,10 +267,8 @@ body.menu-open { overflow: hidden; }
 .menu-overlay.is-open .menu-overlay__left > *:nth-child(5) { transition-delay: 240ms; }
 .menu-overlay.is-open .menu-overlay__left > *:nth-child(6) { transition-delay: 270ms; }
 
-/* right column */
 .menu-overlay.is-open .menu-overlay__right > *:nth-child(1) { transition-delay: 140ms; }
 
-/* services list — gentle cascade */
 .menu-overlay.is-open .services__item:nth-child(1)  { transition-delay: 170ms; }
 .menu-overlay.is-open .services__item:nth-child(2)  { transition-delay: 200ms; }
 .menu-overlay.is-open .services__item:nth-child(3)  { transition-delay: 230ms; }
@@ -311,7 +286,6 @@ body.menu-open { overflow: hidden; }
   min-height: 100%;
 }
 
-/* Left column */
 .menu-overlay__left {
   display: flex; flex-direction: column; gap: 28px;
   position: relative;
@@ -385,7 +359,6 @@ body.menu-open { overflow: hidden; }
 }
 .menu-overlay__contact:hover { background: var(--color-wine); color: #fff; }
 
-/* Right column */
 .menu-overlay__right { display: flex; flex-direction: column; gap: 24px; }
 
 .menu-overlay__right-head {
@@ -420,17 +393,13 @@ body.menu-open { overflow: hidden; }
 .services__num { font-size: 12px; color: rgba(255,255,255,0.5); }
 .services__name { font-family: var(--font-sans); font-weight: 400; color: inherit; text-decoration: none; }
 .services__tag {
-  font-family: var(--font-serif);
-  font-size: 14px; letter-spacing: 0.22em; font-weight: 500;
   color: #fff;
-  display: inline-flex; align-items: center; gap: 14px;
+  display: inline-flex; align-items: center;
   transition: color 250ms;
 }
+.services__arrow { width: 15px; height: 15px; display: block; }
 .services__item:hover .services__tag { color: var(--color-wine); }
 
-/* =========================================================
-   Responsive
-   ========================================================= */
 @media (max-width: 900px) {
   .menu-overlay__inner {
     grid-template-columns: 1fr;
@@ -438,7 +407,6 @@ body.menu-open { overflow: hidden; }
   }
   .menu-overlay__title { font-size: clamp(64px, 18vw, 120px); }
   .services__item { grid-template-columns: 44px 1fr auto; gap: 14px; font-size: 12px; }
-  .services__tag { font-size: 12px; gap: 8px; }
 }
 
 @media (max-width: 900px) {
@@ -454,10 +422,6 @@ body.menu-open { overflow: hidden; }
   .menu-toggle, .menu-toggle span { width: 20px; }
 }
 
-/* =========================================================
-   Team
-   ========================================================= */
-/* ---------- About (pinned, scroll-driven) ---------- */
 .about {
   position: relative;
   background: var(--color-bg);
@@ -474,7 +438,6 @@ body.menu-open { overflow: hidden; }
   text-align: center;
 }
 
-/* Top label — same family as the other section titles */
 .about__title {
   font-family: var(--font-sans);
   font-weight: 500;
@@ -558,8 +521,6 @@ body.menu-open { overflow: hidden; }
   }
 }
 
-/* Trim the generous full-viewport spacing on phones so the first section
-   reads tight and harmonious instead of leaving large empty gaps. */
 @media (max-width: 600px) {
   .about {
     min-height: auto;
@@ -573,10 +534,6 @@ body.menu-open { overflow: hidden; }
   .about__statement { max-width: 28ch; }
 }
 
-/* About fills a full viewport with centered content, so it already leaves
-   ample breathing room below the stats. Trim the Team section's top padding
-   here so the gap to the barbers matches the rhythm between the other
-   sections instead of stacking a second full top padding on top. */
 .about + .team {
   padding-top: clamp(16px, 2vw, 32px);
 }
@@ -584,8 +541,7 @@ body.menu-open { overflow: hidden; }
 .team {
   position: relative;
   background: var(--color-bg);
-  /* No horizontal padding here — the carousel track's --rail-pad provides the
-     inset so the first card aligns to the container/page edge (matches .cuts). */
+
   padding: clamp(64px, 8vw, 112px) 0 clamp(32px, 4vw, 56px);
 }
 
@@ -607,7 +563,6 @@ body.menu-open { overflow: hidden; }
   padding: 0 var(--pad-x);
 }
 
-/* Horizontal carousel — mirrors the .cuts__rail/.cuts__track pattern */
 .team__rail {
   position: relative;
   --fade: clamp(24px, 2.5vw, 44px);
@@ -626,7 +581,6 @@ body.menu-open { overflow: hidden; }
 }
 .team__rail.is-at-end::after { opacity: 0; }
 
-/* First card (Crespim) aligns with the section title / container left edge. */
 .team__track {
   --rail-pad: max(var(--pad-x), calc((100vw - var(--container)) / 2));
   display: flex;
@@ -655,8 +609,7 @@ body.menu-open { overflow: hidden; }
 
 .team-card {
   list-style: none;
-  /* Match the previous 3-up grid card width so cards keep their size on desktop:
-     a third of the container (or viewport, minus page padding), less two gaps. */
+
   flex: 0 0 calc(
     (min(100vw - 2 * var(--pad-x), var(--container)) - 2 * clamp(16px, 2vw, 28px)) / 3
   );
@@ -668,8 +621,7 @@ body.menu-open { overflow: hidden; }
   box-shadow: 0 1px 0 rgba(14,14,14,0.04), 0 12px 24px -16px rgba(14,14,14,0.18);
   transition: transform 220ms ease-out, box-shadow 220ms ease-out;
 }
-/* Lift only on devices with a real pointer — avoids the effect sticking
-   after a tap on touchscreens. */
+
 @media (hover: hover) {
   .team-card:hover {
     transform: translateY(-3px);
@@ -724,7 +676,6 @@ body.menu-open { overflow: hidden; }
   color: rgba(14,14,14,0.6);
 }
 
-/* Reveal-on-scroll */
 [data-reveal] {
   opacity: 0;
   transform: translateY(18px);
@@ -747,178 +698,13 @@ body.menu-open { overflow: hidden; }
   .team-card__role { font-size: 9px; letter-spacing: 0.18em; }
 }
 @media (max-width: 600px) {
-  /* One card per swipe: mandatory snap so a flick always lands on the next
-     card instead of resting between two. */
+
   .team__track { scroll-snap-type: x mandatory; }
   .team-card { flex: 0 0 78vw; padding: 8px 8px 14px; }
   .team-card__name { font-size: 18px; }
   .team-card__role { font-size: 10.5px; letter-spacing: 0.22em; }
 }
 
-/* =========================================================
-   Cortes (cuts carousel)
-   ========================================================= */
-.cuts {
-  position: relative;
-  background: var(--color-bg);
-  padding: clamp(20px, 2.5vw, 40px) 0 clamp(80px, 10vw, 144px);
-}
-
-.cuts__title {
-  font-family: var(--font-sans);
-  font-weight: 500;
-  font-size: clamp(16px, 1.4vw, 20px);
-  line-height: 1;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-  color: rgba(14,14,14,0.78);
-  text-align: center;
-  margin: 0 auto clamp(36px, 5vw, 64px);
-  padding: 0 var(--pad-x);
-}
-
-/* edge fade — only on the right side, signalling more cards
-   to scroll into. The left side is intentionally clean so the
-   first card always renders sharp at rest. */
-.cuts__rail {
-  position: relative;
-  --fade: clamp(32px, 4vw, 72px);
-}
-.cuts__rail::after {
-  content: "";
-  position: absolute;
-  top: 0; bottom: 0;
-  right: 0;
-  width: var(--fade);
-  pointer-events: none;
-  z-index: 2;
-  background: linear-gradient(to left, var(--color-bg) 0%, rgba(232, 230, 225, 0) 100%);
-  opacity: 1;
-  transition: opacity 320ms var(--ease-out-expo);
-}
-.cuts__rail.is-at-end::after { opacity: 0; }
-
-/* First card aligns with the team grid edge above:
-   - narrow viewports → starts at var(--pad-x)
-   - wide viewports   → starts where the centered container begins,
-                         matching the first team card's left edge.
-   scroll-padding-inline mirrors the padding so scroll-snap doesn't
-   collapse it (otherwise the first card snaps flush to the edge). */
-.cuts__track {
-  --rail-pad: max(var(--pad-x), calc((100vw - var(--container)) / 2));
-  display: flex;
-  gap: clamp(16px, 2vw, 28px);
-  margin: 0;
-  padding-block: 8px 24px;
-  padding-inline: var(--rail-pad);
-  scroll-padding-inline: var(--rail-pad);
-  overflow-x: auto;
-  overflow-y: hidden;
-  scroll-snap-type: x proximity;
-  scrollbar-width: none;
-  cursor: grab;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior-x: contain;
-}
-.cuts__track::-webkit-scrollbar { display: none; }
-.cuts__track.is-dragging {
-  cursor: grabbing;
-  scroll-snap-type: none;
-  scroll-behavior: auto;
-  user-select: none;
-}
-.cuts__track.is-dragging a,
-.cuts__track.is-dragging img { pointer-events: none; }
-
-.cut-card {
-  list-style: none;
-  flex: 0 0 clamp(240px, 22vw, 320px);
-  border-radius: 4px;
-  overflow: hidden;
-  position: relative;
-  box-shadow: 0 1px 0 rgba(14,14,14,0.04), 0 12px 24px -16px rgba(14,14,14,0.18);
-  transition: transform 600ms var(--ease-out-expo), box-shadow 600ms var(--ease-out-expo);
-  scroll-snap-align: start;
-}
-.cut-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 1px 0 rgba(14,14,14,0.06), 0 22px 36px -20px rgba(92,15,15,0.28);
-}
-
-.cut-card__media {
-  position: relative;
-  aspect-ratio: 3 / 4;
-  margin: 0;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse 110% 90% at 80% 10%, rgba(139, 26, 26, 0.268), transparent 65%),
-    radial-gradient(ellipse 90% 80% at 10% 100%, rgba(92, 15, 15, 0.235), transparent 60%),
-    linear-gradient(160deg, #6e14144c 0%, #4a0c0c3c 100%);
-}
-.cut-card__media img {
-  width: 100%; height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 1200ms var(--ease-out-expo);
-}
-.cut-card:hover .cut-card__media img { transform: scale(1.03); }
-
-/* Translucent frosted "panels" on top of the image */
-.cut-card__badge,
-.cut-card__caption {
-  position: absolute;
-  background: rgba(232, 230, 225, 0.72);
-  color: var(--color-ink);
-  -webkit-backdrop-filter: saturate(140%) blur(10px);
-          backdrop-filter: saturate(140%) blur(10px);
-  border: 1px solid rgba(255,255,255,0.28);
-  border-radius: 2px;
-  box-shadow: 0 1px 0 rgba(14,14,14,0.06), 0 8px 18px -12px rgba(14,14,14,0.35);
-}
-
-.cut-card__badge {
-  top: 12px; left: 12px;
-  font-family: var(--font-sans);
-  font-size: 10.5px;
-  font-weight: 500;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  padding: 6px 11px 6px 13px; /* extra inline-start to balance wide tracking */
-  color: rgba(14,14,14,0.78);
-  transition: color 250ms var(--ease-out-expo);
-}
-.cut-card:hover .cut-card__badge { color: var(--color-wine); }
-
-.cut-card__caption {
-  left: 12px; right: 12px; bottom: 12px;
-  padding: 10px 14px;
-}
-
-.cut-card__name {
-  font-family: var(--font-sans);
-  font-weight: 600;
-  font-size: clamp(15px, 1.25vw, 18px);
-  line-height: 1.2;
-  letter-spacing: -0.005em;
-  color: var(--color-ink);
-}
-
-@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-  .cut-card__badge,
-  .cut-card__caption { background: rgba(244, 242, 238, 0.92); }
-}
-
-@media (max-width: 900px) {
-  .cuts__rail { --fade: clamp(20px, 5vw, 48px); }
-  .cut-card   { flex: 0 0 72vw; }
-}
-@media (max-width: 600px) {
-  .cut-card { flex: 0 0 78vw; }
-}
-
-/* =========================================================
-   Pricelist (services + cuts pricing — editorial 3-col)
-   ========================================================= */
 .pricelist {
   background: var(--color-bg);
   padding: clamp(56px, 7vw, 112px) var(--pad-x) clamp(32px, 4vw, 56px);
@@ -979,7 +765,6 @@ body.menu-open { overflow: hidden; }
 .pricelist__name { font-weight: 500; }
 .pricelist__price { font-weight: 600; white-space: nowrap; }
 
-/* Entry via keyframes (backwards) — color transition stays snappy on hover */
 .pricelist__item[data-reveal].is-visible {
   animation: pricelistItemIn 500ms ease-out backwards;
 }
@@ -1023,7 +808,6 @@ body.menu-open { overflow: hidden; }
 }
 .pricelist__photo:hover img { transform: scale(1.04); }
 
-/* Slideshow (services photo) */
 .pricelist__slideshow {
   position: relative;
   width: 100%;
@@ -1069,9 +853,6 @@ body.menu-open { overflow: hidden; }
   .pricelist__photo { order: 1; aspect-ratio: 3 / 4; max-height: 60svh; }
 }
 
-/* =========================================================
-   Plans (membership / subscription tiers)
-   ========================================================= */
 .plans {
   background: var(--color-bg);
   padding: clamp(56px, 7vw, 112px) var(--pad-x) clamp(32px, 4vw, 56px);
@@ -1090,7 +871,6 @@ body.menu-open { overflow: hidden; }
   margin: 0 auto clamp(36px, 5vw, 64px);
 }
 
-/* Grid */
 .plans__grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1098,7 +878,6 @@ body.menu-open { overflow: hidden; }
   align-items: stretch;
 }
 
-/* Plan card — base (non-featured AND used as inner styles for featured) */
 .plan-card {
   background: #F4F2EE;
   color: var(--color-ink);
@@ -1109,7 +888,7 @@ body.menu-open { overflow: hidden; }
   gap: clamp(20px, 2.2vw, 28px);
   box-shadow: 0 1px 0 rgba(14,14,14,0.04), 0 14px 30px -22px rgba(14,14,14,0.18);
 }
-/* Featured: outer is flat (no frame); the dark inner card stands alone */
+
 .plan-card--featured {
   background: transparent;
   border-radius: 0;
@@ -1119,7 +898,6 @@ body.menu-open { overflow: hidden; }
   position: relative;
 }
 
-/* Inner card (only for featured) — soft wine wash, premium emphasis */
 .plan-card__inner {
   background:
     radial-gradient(ellipse 110% 90% at 80% 10%, rgba(139, 26, 26, 0.268), transparent 65%),
@@ -1138,7 +916,6 @@ body.menu-open { overflow: hidden; }
     0 18px 36px -22px rgba(92, 15, 15, 0.35);
 }
 
-/* Featured: tone tweaks atop the lighter wine wash */
 .plan-card--featured .plan-card__badge {
   color: rgba(92, 15, 15, 0.7);
 }
@@ -1156,7 +933,6 @@ body.menu-open { overflow: hidden; }
   white-space: nowrap;
 }
 
-/* "Mais escolhido" badge — only on the featured card */
 .plan-card__badge {
   flex: 0 0 auto;
   align-self: center;
@@ -1169,7 +945,6 @@ body.menu-open { overflow: hidden; }
   white-space: nowrap;
 }
 
-/* Price block */
 .plan-card__price {
   display: flex;
   align-items: baseline;
@@ -1205,10 +980,9 @@ body.menu-open { overflow: hidden; }
   font-size: 13px;
   font-weight: 400;
   color: rgba(14,14,14,0.7);
-  margin-top: -6px; /* tighter to price */
+  margin-top: -6px;
 }
 
-/* Features list — circular check icon, hairline dividers */
 .plan-card__features {
   display: flex;
   flex-direction: column;
@@ -1236,8 +1010,6 @@ body.menu-open { overflow: hidden; }
 }
 .plan-card__features li:last-child { border-bottom: 0; }
 
-
-/* CTA — crimson outline */
 .plan-card__cta {
   margin-top: auto;
   display: flex;
@@ -1265,7 +1037,6 @@ body.menu-open { overflow: hidden; }
   transform: translateY(-1px);
 }
 
-/* Snappy hover — separate from entry so it doesn't inherit slow timings */
 .plan-card {
   transition: transform 200ms ease-out, box-shadow 220ms ease-out;
   will-change: transform;
@@ -1273,7 +1044,7 @@ body.menu-open { overflow: hidden; }
 .plan-card--featured .plan-card__inner {
   transition: transform 200ms ease-out, box-shadow 220ms ease-out;
 }
-/* Lift only with a real pointer (no sticky effect after a tap). */
+
 @media (hover: hover) {
   .plan-card:not(.plan-card--featured):hover {
     transform: translateY(-4px);
@@ -1289,8 +1060,6 @@ body.menu-open { overflow: hidden; }
   }
 }
 
-/* Stagger entry via keyframes with backwards fill — animation releases after
-   running, leaving :hover free to use the snappy transition above */
 .plan-card[data-reveal].is-visible {
   animation: planCardIn 550ms var(--ease-out-expo) backwards;
 }
@@ -1304,7 +1073,6 @@ body.menu-open { overflow: hidden; }
   to   { opacity: 1; transform: translateY(0); }
 }
 
-/* "Mais escolhido" — subtle continuous pulse */
 @keyframes badgePulse {
   0%, 100% { opacity: 0.7; }
   50% { opacity: 1; }
@@ -1334,9 +1102,6 @@ body.menu-open { overflow: hidden; }
   .plan-card__badge { font-size: 7.5px; }
 }
 
-/* =========================================================
-   Location (address + map)
-   ========================================================= */
 .location {
   background: var(--color-bg);
   padding: clamp(56px, 7vw, 112px) var(--pad-x) clamp(64px, 8vw, 112px);
@@ -1473,9 +1238,6 @@ body.menu-open { overflow: hidden; }
   .location__map iframe { min-height: 320px; }
 }
 
-/* =========================================================
-   Footer
-   ========================================================= */
 .site-footer {
   background: var(--color-overlay);
   color: #fff;
@@ -1489,7 +1251,6 @@ body.menu-open { overflow: hidden; }
   gap: clamp(40px, 4.5vw, 64px);
 }
 
-/* Columns — single row: brand+about | nav | contact | visit */
 .site-footer__cols {
   display: grid;
   grid-template-columns: 1.6fr 1fr 1fr 1fr;
@@ -1554,7 +1315,6 @@ body.menu-open { overflow: hidden; }
   font-variant-numeric: tabular-nums;
 }
 
-/* Bottom — copyright (left) + place (right), separated by hairline */
 .site-footer__bottom {
   display: flex;
   justify-content: space-between;
@@ -1585,9 +1345,6 @@ body.menu-open { overflow: hidden; }
   .site-footer__bottom { font-size: 10px; letter-spacing: 0.18em; }
 }
 
-/* =========================================================
-   Services page — hero + full catalogue (accordion)
-   ========================================================= */
 .page-hero {
   position: relative;
   display: flex;
@@ -1609,7 +1366,6 @@ body.menu-open { overflow: hidden; }
   pointer-events: none;
 }
 
-/* Mobile-only background video (same clip as the home hero) */
 .page-hero__video {
   position: absolute;
   inset: 0;
@@ -1621,7 +1377,7 @@ body.menu-open { overflow: hidden; }
 }
 @media (max-width: 600px) {
   .page-hero__video { display: block; }
-  /* Mobile poster as base so the desktop image never flashes before the video. */
+
   .page-hero {
     background:
       url("images/hero-mobile-poster.webp") center / cover no-repeat,
@@ -1668,10 +1424,7 @@ body.menu-open { overflow: hidden; }
   row-gap: clamp(40px, 5vw, 72px);
   align-items: start;
 }
-/* Titles align per row. Pair categories of similar size so the leftover gap
-   stays small: source order is Cortes·Combos·Barba·Sobrancelha·Tratamentos·
-   Estética; pushing Sobrancelha (3 itens) last yields even rows —
-   [Cortes|Combos] [Barba|Tratamentos] [Estética|Sobrancelha]. */
+
 .svc-grid > .svc-group:nth-child(4) { order: 1; }
 
 .svc-group { display: flex; flex-direction: column; }
@@ -1729,7 +1482,6 @@ body.menu-open { overflow: hidden; }
   .svc-item__head:hover .svc-item__more { opacity: 1; }
 }
 
-/* + / − glyph drawn with pseudo-elements so it animates cleanly */
 .svc-item__chev {
   position: relative;
   display: inline-block;
@@ -1745,8 +1497,8 @@ body.menu-open { overflow: hidden; }
   transform: translate(-50%, -50%);
   transition: transform 280ms var(--ease-out-expo), opacity 200ms linear;
 }
-.svc-item__chev::before { width: 9px; height: 1.5px; }   /* horizontal bar */
-.svc-item__chev::after  { width: 1.5px; height: 9px; }   /* vertical bar */
+.svc-item__chev::before { width: 9px; height: 1.5px; }
+.svc-item__chev::after  { width: 1.5px; height: 9px; }
 .svc-item.is-open .svc-item__chev::after { transform: translate(-50%, -50%) scaleY(0); opacity: 0; }
 
 .svc-item__panel {
@@ -1778,7 +1530,6 @@ body.menu-open { overflow: hidden; }
   color: var(--color-wine);
 }
 
-/* Reveal stagger reuses the existing pricelist keyframe */
 .svc-group[data-reveal] {
   opacity: 0;
   transform: translateY(20px);
@@ -1799,8 +1550,7 @@ body.menu-open { overflow: hidden; }
 
 @media (max-width: 760px) {
   .svc-grid { grid-template-columns: 1fr; gap: 40px; }
-  /* On mobile show every group immediately — easier to scan than waiting for
-     each one to fade in on scroll. Desktop keeps the reveal-on-scroll. */
+
   .svc-group[data-reveal] {
     opacity: 1;
     transform: none;
@@ -1808,7 +1558,6 @@ body.menu-open { overflow: hidden; }
   }
 }
 
-/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;

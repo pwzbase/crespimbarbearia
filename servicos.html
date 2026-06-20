@@ -6,8 +6,6 @@
   <meta name="theme-color" content="#050505">
   <meta name="color-scheme" content="light">
 
-  <!-- Critical CSS — applied before styles.css to avoid a flash of the
-       unstyled menu / single-column layout on reload (Safari). -->
   <style>
     html, body { background: #050505; }
     .menu-overlay { visibility: hidden; opacity: 0; }
@@ -18,29 +16,25 @@
   <meta name="keywords" content="serviços barbearia, corte masculino, barba, combos, tratamentos capilares, crespim barbearia">
   <meta name="author" content="Crespim Barbearia">
   <meta name="robots" content="index,follow,max-image-preview:large">
-  <link rel="canonical" href="https://crespimbarbearia.com.br/servicos">
+  <link rel="canonical" href="https://crespimbarbearia.com.br/servicos.html">
 
-  <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Crespim Barbearia">
   <meta property="og:title" content="Serviços — Crespim Barbearia">
   <meta property="og:description" content="Todos os serviços da Crespim Barbearia: cortes, combos, barba, sobrancelha, tratamentos e estética.">
-  <meta property="og:url" content="https://crespimbarbearia.com.br/servicos">
+  <meta property="og:url" content="https://crespimbarbearia.com.br/servicos.html">
   <meta property="og:image" content="https://crespimbarbearia.com.br/images/logo-crespim.png">
   <meta property="og:image:alt" content="Logo Crespim Barbearia">
 
-  <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Serviços — Crespim Barbearia">
   <meta name="twitter:description" content="Todos os serviços da Crespim Barbearia.">
   <meta name="twitter:image" content="https://crespimbarbearia.com.br/images/logo-crespim.png">
 
-  <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
   <link rel="apple-touch-icon" href="images/logo-crespim.png">
 
-  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="image" href="images/logo-crespim.svg?v=2" fetchpriority="high">
@@ -51,7 +45,6 @@
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-  <!-- Header -->
   <header class="site-header" role="banner">
     <div class="navbar__glass">
       <button class="menu-toggle" id="menuToggle" type="button"
@@ -63,11 +56,10 @@
         <img class="brand__logo" id="brandLogo" src="images/logo-crespim.svg?v=2" alt="Crespim Barbearia" width="704" height="215" fetchpriority="high">
       </a>
 
-      <a class="cta" href="https://sites.appbarber.com.br/en/crespimbarbearia-d000" target="_blank">Agendar</a>
+      <a class="cta" href="https://sites.appbarber.com.br/en/crespimbarbearia-d000" target="_blank" rel="noopener">Agendar</a>
     </div>
   </header>
 
-  <!-- Main -->
   <main id="conteudo">
     <section class="page-hero" aria-label="Serviços Crespim Barbearia">
       <video class="page-hero__video" autoplay muted loop playsinline preload="metadata"
@@ -86,7 +78,7 @@
         <h2 class="svc__title visually-hidden" id="svc-title">Todos os serviços</h2>
 
         <div class="svc-grid">
-          <!-- Cortes -->
+
           <div class="svc-group" data-reveal>
             <h3 class="svc-group-title">Cortes</h3>
             <ul class="svc-list">
@@ -143,7 +135,6 @@
             </ul>
           </div>
 
-          <!-- Combos / Corte -->
           <div class="svc-group" data-reveal>
             <h3 class="svc-group-title">Combos / Corte</h3>
             <ul class="svc-list">
@@ -210,7 +201,6 @@
             </ul>
           </div>
 
-          <!-- Barba -->
           <div class="svc-group" data-reveal>
             <h3 class="svc-group-title">Barba</h3>
             <ul class="svc-list">
@@ -287,7 +277,6 @@
             </ul>
           </div>
 
-          <!-- Sobrancelha & Depilação -->
           <div class="svc-group" data-reveal>
             <h3 class="svc-group-title">Sobrancelha &amp; Depilação</h3>
             <ul class="svc-list">
@@ -324,7 +313,6 @@
             </ul>
           </div>
 
-          <!-- Tratamentos capilares -->
           <div class="svc-group" data-reveal>
             <h3 class="svc-group-title">Tratamentos capilares</h3>
             <ul class="svc-list">
@@ -401,7 +389,6 @@
             </ul>
           </div>
 
-          <!-- Estética -->
           <div class="svc-group" data-reveal>
             <h3 class="svc-group-title">Estética</h3>
             <ul class="svc-list">
@@ -458,7 +445,6 @@
     </section>
   </main>
 
-  <!-- Footer -->
   <footer class="site-footer" id="contato" role="contentinfo">
     <div class="site-footer__inner">
       <div class="site-footer__cols">
@@ -506,7 +492,6 @@
     </div>
   </footer>
 
-  <!-- Menu overlay -->
   <nav id="site-menu" class="menu-overlay" aria-hidden="true" aria-label="Menu principal">
     <div class="menu-overlay__inner">
       <div class="menu-overlay__left">
@@ -551,42 +536,42 @@
           <li class="services__item">
             <span class="services__num">001</span>
             <span class="services__name">Corte</span>
-            <span class="services__tag"><span aria-hidden="true">↗</span></span>
+            <span class="services__tag"><svg class="services__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8"/></svg></span>
           </li>
           <li class="services__item">
             <span class="services__num">002</span>
             <span class="services__name">Corte infantil</span>
-            <span class="services__tag"><span aria-hidden="true">↗</span></span>
+            <span class="services__tag"><svg class="services__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8"/></svg></span>
           </li>
           <li class="services__item">
             <span class="services__num">003</span>
             <span class="services__name">Barba</span>
-            <span class="services__tag"><span aria-hidden="true">↗</span></span>
+            <span class="services__tag"><svg class="services__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8"/></svg></span>
           </li>
           <li class="services__item">
             <span class="services__num">004</span>
             <span class="services__name">Barba premium</span>
-            <span class="services__tag"><span aria-hidden="true">↗</span></span>
+            <span class="services__tag"><svg class="services__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8"/></svg></span>
           </li>
           <li class="services__item">
             <span class="services__num">005</span>
             <span class="services__name">Barba express</span>
-            <span class="services__tag"><span aria-hidden="true">↗</span></span>
+            <span class="services__tag"><svg class="services__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8"/></svg></span>
           </li>
           <li class="services__item">
             <span class="services__num">006</span>
             <span class="services__name">Corte + Barba</span>
-            <span class="services__tag"><span aria-hidden="true">↗</span></span>
+            <span class="services__tag"><svg class="services__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8"/></svg></span>
           </li>
           <li class="services__item">
             <span class="services__num">007</span>
             <span class="services__name">Tonalização</span>
-            <span class="services__tag"><span aria-hidden="true">↗</span></span>
+            <span class="services__tag"><svg class="services__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8"/></svg></span>
           </li>
           <li class="services__item">
             <span class="services__num">008</span>
             <a class="services__name" href="index.html">Início</a>
-            <span class="services__tag"><span aria-hidden="true">↗</span></span>
+            <span class="services__tag"><svg class="services__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8"/></svg></span>
           </li>
         </ul>
       </div>

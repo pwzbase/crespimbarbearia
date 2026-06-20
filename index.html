@@ -6,8 +6,6 @@
   <meta name="theme-color" content="#050505">
   <meta name="color-scheme" content="light">
 
-  <!-- Critical CSS — applied before styles.css to avoid a flash of the
-       unstyled menu / single-column layout on reload (Safari). -->
   <style>
     html, body { background: #050505; }
     .menu-overlay { visibility: hidden; opacity: 0; }
@@ -20,7 +18,6 @@
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://crespimbarbearia.com.br/">
 
-  <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Crespim Barbearia">
@@ -30,17 +27,14 @@
   <meta property="og:image" content="https://crespimbarbearia.com.br/images/logo-crespim.png">
   <meta property="og:image:alt" content="Logo Crespim Barbearia">
 
-  <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Crespim Barbearia — Barbearia Premium em Caxias do Sul">
   <meta name="twitter:description" content="Experiência de luxo em corte masculino, barba e cuidados.">
   <meta name="twitter:image" content="https://crespimbarbearia.com.br/images/logo-crespim.png">
 
-  <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
   <link rel="apple-touch-icon" href="images/logo-crespim.png">
 
-  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="image" href="images/logo-crespim.svg?v=2" fetchpriority="high">
@@ -48,7 +42,6 @@
 
   <link rel="stylesheet" href="styles.css">
 
-  <!-- Schema.org LocalBusiness / BarberShop -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -90,7 +83,6 @@
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-  <!-- Header -->
   <header class="site-header" role="banner">
     <div class="navbar__glass">
       <button class="menu-toggle" id="menuToggle" type="button"
@@ -102,11 +94,10 @@
         <img class="brand__logo" id="brandLogo" src="images/logo-crespim.svg?v=2" alt="Crespim Barbearia" width="704" height="215" fetchpriority="high">
       </a>
 
-      <a class="cta" href="https://sites.appbarber.com.br/en/crespimbarbearia-d000" target="_blank">Agendar</a>
+      <a class="cta" href="https://sites.appbarber.com.br/en/crespimbarbearia-d000" target="_blank" rel="noopener">Agendar</a>
     </div>
   </header>
 
-  <!-- Main -->
   <main id="conteudo">
     <section class="hero" aria-label="Apresentação Crespim Barbearia">
       <h1 class="visually-hidden">Crespim Barbearia — barbearia de luxo</h1>
@@ -212,96 +203,6 @@
       </div>
     </section>
 
-    <!--
-    <section class="cuts" id="cortes" aria-labelledby="cuts-title">
-      <h2 class="cuts__title" id="cuts-title" data-reveal>Cortes</h2>
-
-      <div class="cuts__rail" data-reveal>
-        <ul class="cuts__track" data-cuts-track>
-          <li class="cut-card">
-            <figure class="cut-card__media">
-              <img src="images/cut-1.svg" alt="Corte fade clássico realizado na Crespim Barbearia" loading="lazy" decoding="async" width="640" height="820">
-              <span class="cut-card__badge">001</span>
-              <figcaption class="cut-card__caption">
-                <h3 class="cut-card__name">Fade Clássico</h3>
-              </figcaption>
-            </figure>
-          </li>
-
-          <li class="cut-card">
-            <figure class="cut-card__media">
-              <img src="images/cut-2.svg" alt="Corte buzz cut realizado na Crespim Barbearia" loading="lazy" decoding="async" width="640" height="820">
-              <span class="cut-card__badge">002</span>
-              <figcaption class="cut-card__caption">
-                <h3 class="cut-card__name">Buzz Cut</h3>
-              </figcaption>
-            </figure>
-          </li>
-
-          <li class="cut-card">
-            <figure class="cut-card__media">
-              <img src="images/cut-3.svg" alt="Corte pompadour realizado na Crespim Barbearia" loading="lazy" decoding="async" width="640" height="820">
-              <span class="cut-card__badge">003</span>
-              <figcaption class="cut-card__caption">
-                <h3 class="cut-card__name">Pompadour</h3>
-              </figcaption>
-            </figure>
-          </li>
-
-          <li class="cut-card">
-            <figure class="cut-card__media">
-              <img src="images/cut-4.svg" alt="Corte undercut realizado na Crespim Barbearia" loading="lazy" decoding="async" width="640" height="820">
-              <span class="cut-card__badge">004</span>
-              <figcaption class="cut-card__caption">
-                <h3 class="cut-card__name">Undercut</h3>
-              </figcaption>
-            </figure>
-          </li>
-
-          <li class="cut-card">
-            <figure class="cut-card__media">
-              <img src="images/cut-5.svg" alt="Corte quiff moderno realizado na Crespim Barbearia" loading="lazy" decoding="async" width="640" height="820">
-              <span class="cut-card__badge">005</span>
-              <figcaption class="cut-card__caption">
-                <h3 class="cut-card__name">Quiff Moderno</h3>
-              </figcaption>
-            </figure>
-          </li>
-
-          <li class="cut-card">
-            <figure class="cut-card__media">
-              <img src="images/cut-6.svg" alt="Corte slick back realizado na Crespim Barbearia" loading="lazy" decoding="async" width="640" height="820">
-              <span class="cut-card__badge">006</span>
-              <figcaption class="cut-card__caption">
-                <h3 class="cut-card__name">Slick Back</h3>
-              </figcaption>
-            </figure>
-          </li>
-
-          <li class="cut-card">
-            <figure class="cut-card__media">
-              <img src="images/cut-7.svg" alt="Corte crew cut realizado na Crespim Barbearia" loading="lazy" decoding="async" width="640" height="820">
-              <span class="cut-card__badge">007</span>
-              <figcaption class="cut-card__caption">
-                <h3 class="cut-card__name">Crew Cut</h3>
-              </figcaption>
-            </figure>
-          </li>
-
-          <li class="cut-card">
-            <figure class="cut-card__media">
-              <img src="images/cut-8.svg" alt="Corte texturizado realizado na Crespim Barbearia" loading="lazy" decoding="async" width="640" height="820">
-              <span class="cut-card__badge">008</span>
-              <figcaption class="cut-card__caption">
-                <h3 class="cut-card__name">Texturizado</h3>
-              </figcaption>
-            </figure>
-          </li>
-        </ul>
-      </div>
-    </section>
-    -->
-
     <section class="pricelist" id="servicos" aria-labelledby="pricelist-title">
       <div class="pricelist__inner">
         <h2 class="pricelist__title" id="pricelist-title" data-reveal>Serviços</h2>
@@ -377,7 +278,7 @@
               <li>Reagendamento livre</li>
               <li>Descontos exclusivos</li>
             </ul>
-            <a class="plan-card__cta" href="#agendar">
+            <a class="plan-card__cta" href="https://api.whatsapp.com/send?phone=5554992017810&amp;text=Ol%C3%A1%2C%20gostaria%20de%20assinar%20o%20plano%20Mensal." target="_blank" rel="noopener">
               Assinar <span aria-hidden="true">↗</span>
             </a>
           </article>
@@ -398,7 +299,7 @@
               <li>Descontos exclusivos</li>
               <li>Benefícios</li>
             </ul>
-            <a class="plan-card__cta" href="#agendar">
+            <a class="plan-card__cta" href="https://api.whatsapp.com/send?phone=5554992017810&amp;text=Ol%C3%A1%2C%20gostaria%20de%20assinar%20o%20plano%20Corte%20ilimitado." target="_blank" rel="noopener">
               Assinar <span aria-hidden="true">↗</span>
             </a>
           </article>
@@ -419,7 +320,7 @@
               <li>Descontos exclusivos</li>
               <li>Benefícios</li>
             </ul>
-            <a class="plan-card__cta" href="#agendar">
+            <a class="plan-card__cta" href="https://api.whatsapp.com/send?phone=5554992017810&amp;text=Ol%C3%A1%2C%20gostaria%20de%20assinar%20o%20plano%20Barba%20ilimitada." target="_blank" rel="noopener">
               Assinar <span aria-hidden="true">↗</span>
             </a>
           </article>
@@ -442,7 +343,7 @@
                 <li>Atendimento prioritário</li>
                 <li>Reagendamento livre</li>
               </ul>
-              <a class="plan-card__cta" href="#agendar">
+              <a class="plan-card__cta" href="https://api.whatsapp.com/send?phone=5554992017810&amp;text=Ol%C3%A1%2C%20gostaria%20de%20assinar%20o%20plano%20Corte%20%2B%20Barba." target="_blank" rel="noopener">
                 Assinar <span aria-hidden="true">↗</span>
               </a>
             </div>
@@ -505,7 +406,6 @@
     </section>
   </main>
 
-  <!-- Footer -->
   <footer class="site-footer" id="contato" role="contentinfo">
     <div class="site-footer__inner">
       <div class="site-footer__cols">
@@ -553,7 +453,6 @@
     </div>
   </footer>
 
-  <!-- Menu overlay -->
   <nav id="site-menu" class="menu-overlay" aria-hidden="true" aria-label="Menu principal">
     <div class="menu-overlay__inner">
       <div class="menu-overlay__left">
@@ -591,49 +490,49 @@
       <div class="menu-overlay__right">
         <div class="menu-overlay__right-head">
           <span class="menu-overlay__brand">Crespim</span>
-          <a class="menu-overlay__appoint" href="#agendar">Agendar atendimento</a>
+          <a class="menu-overlay__appoint" href="https://sites.appbarber.com.br/en/crespimbarbearia-d000" target="_blank" rel="noopener">Agendar atendimento</a>
         </div>
 
         <ul class="services">
           <li class="services__item">
             <span class="services__num">001</span>
             <span class="services__name">Corte</span>
-            <span class="services__tag"><span aria-hidden="true">↗</span></span>
+            <span class="services__tag"><svg class="services__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8"/></svg></span>
           </li>
           <li class="services__item">
             <span class="services__num">002</span>
             <span class="services__name">Corte infantil</span>
-            <span class="services__tag"><span aria-hidden="true">↗</span></span>
+            <span class="services__tag"><svg class="services__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8"/></svg></span>
           </li>
           <li class="services__item">
             <span class="services__num">003</span>
             <span class="services__name">Barba</span>
-            <span class="services__tag"><span aria-hidden="true">↗</span></span>
+            <span class="services__tag"><svg class="services__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8"/></svg></span>
           </li>
           <li class="services__item">
             <span class="services__num">004</span>
             <span class="services__name">Barba premium</span>
-            <span class="services__tag"><span aria-hidden="true">↗</span></span>
+            <span class="services__tag"><svg class="services__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8"/></svg></span>
           </li>
           <li class="services__item">
             <span class="services__num">005</span>
             <span class="services__name">Barba express</span>
-            <span class="services__tag"><span aria-hidden="true">↗</span></span>
+            <span class="services__tag"><svg class="services__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8"/></svg></span>
           </li>
           <li class="services__item">
             <span class="services__num">006</span>
             <span class="services__name">Corte + Barba</span>
-            <span class="services__tag"><span aria-hidden="true">↗</span></span>
+            <span class="services__tag"><svg class="services__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8"/></svg></span>
           </li>
           <li class="services__item">
             <span class="services__num">007</span>
             <span class="services__name">Tonalização</span>
-            <span class="services__tag"><span aria-hidden="true">↗</span></span>
+            <span class="services__tag"><svg class="services__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8"/></svg></span>
           </li>
           <li class="services__item">
             <span class="services__num">008</span>
             <a class="services__name" href="servicos.html">Todos</a>
-            <span class="services__tag"><span aria-hidden="true">↗</span></span>
+            <span class="services__tag"><svg class="services__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8"/></svg></span>
           </li>
         </ul>
       </div>
